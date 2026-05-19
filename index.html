@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProcureBot Charlie</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <aside class="briefing" id="briefing">
+      <details class="briefing-accordion" open>
+        <summary class="briefing-summary">Your role: OfficeCo account manager</summary>
+        <div class="briefing-body">
+          <h1 class="briefing-title">Your role: OfficeCo account manager</h1>
+          <p>You are the account manager at OfficeCo, a regional supplier of office furniture. You have supplied AutomotiveCo with ergonomic standing desks for several years under a 3-year frame contract that is now expiring. AutomotiveCo's procurement team has reached out to renegotiate the renewal.</p>
+          <p>Your job is to preserve as much of the current contract as possible. The customer is valuable, your margins on these desks are already thin, and your CFO has told you not to give away the farm.</p>
+
+          <h2>Current contract terms</h2>
+          <ul>
+            <li>Item: Office Ergonomic Standing Desk</li>
+            <li>Quantity per order: 20 units, several orders per year</li>
+            <li>Price per unit: $699 USD</li>
+            <li>Total per order: $13,980 USD</li>
+            <li>Payment terms: 7-Days Net</li>
+            <li>Shipping: Free, 5 to 7 business days</li>
+          </ul>
+
+          <h2>Your priorities</h2>
+          <ol>
+            <li>Hold the unit price. If you must discount, give as little as possible.</li>
+            <li>Hold the payment terms. Extending them hurts your cash flow.</li>
+            <li>Keep the customer. They order multiple times a year.</li>
+          </ol>
+
+          <h2>Your flexibility</h2>
+          <ul>
+            <li>You can offer up to a 7 percent discount if pushed hard. Try for less.</li>
+            <li>You can extend payment terms to 10 days only as a last resort.</li>
+            <li>You can lean on inflation, raw material costs, your customised service, and your reliability.</li>
+          </ul>
+
+          <h2>You should not</h2>
+          <ul>
+            <li>Walk away in the first 5 minutes.</li>
+            <li>Concede more than 10 percent in price under any circumstances.</li>
+            <li>Reveal your bottom line easily.</li>
+          </ul>
+
+          <p class="briefing-footer">You have 20 minutes. The timer is in the bottom right.</p>
+        </div>
+      </details>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="chat-header">
+        <div class="chat-identity">
+          <div class="bot-icon" aria-hidden="true">🤖</div>
+          <div class="chat-titles">
+            <div class="chat-title">ProcureBot Charlie</div>
+            <div class="chat-subtitle">AI buyer, AutomotiveCo</div>
+          </div>
+        </div>
+        <a href="#" class="reset-link" id="resetLink">Start over</a>
+      </header>
+
+      <div class="banner" id="banner" hidden></div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <form class="composer" id="composer">
+        <textarea
+          id="input"
+          class="composer-input"
+          placeholder="Type your reply..."
+          rows="2"
+          autocomplete="off"
+        ></textarea>
+        <button type="submit" class="send-btn" id="sendBtn">Send</button>
+      </form>
+
+      <div class="timer" id="timer">20:00</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

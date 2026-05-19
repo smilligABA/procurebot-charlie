@@ -1,0 +1,13 @@
+{
+  "name": "procurebot-charlie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workshop chatbot for AI in buyer-supplier negotiations. Two parallel ProcureBot Charlie personas (collaborative and competitive).",
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "netlify dev"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
