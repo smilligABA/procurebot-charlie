@@ -5,10 +5,23 @@ const PROMPT_CACHE = {};
 
 function loadPrompt(mode) {
   if (PROMPT_CACHE[mode]) return PROMPT_CACHE[mode];
-  const file = path.join(__dirname, '..', '..', 'prompts', mode + '.txt');
-  const text = fs.readFileSync(file, 'utf8');
-  PROMPT_CACHE[mode] = text;
-  return text;
+  const filename = mode + '.txt';
+  const candidates = [
+    path.join(__dirname, '..', '..', 'prompts', filename),
+    path.join(process.cwd(), 'prompts', filename),
+    path.join(__dirname, 'prompts', filename),
+  ];
+  let lastErr;
+  for (const file of candidates) {
+    try {
+      const text = fs.readFileSync(file, 'utf8');
+      PROMPT_CACHE[mode] = text;
+      return text;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('Prompt file not found: ' + filename);
 }
 
 exports.handler = async function (event) {
