@@ -12,6 +12,11 @@
     mode = 'collab';
   }
 
+  if (window.matchMedia('(max-width: 760px)').matches) {
+    const briefing = document.querySelector('.briefing-accordion');
+    if (briefing) briefing.removeAttribute('open');
+  }
+
   const messagesEl = document.getElementById('messages');
   const inputEl = document.getElementById('input');
   const sendBtn = document.getElementById('sendBtn');

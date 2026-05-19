@@ -161,6 +161,12 @@ html, body {
   color: var(--teal-bright);
 }
 
+.chat-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .banner {
   padding: 0.625rem 1rem;
   font-weight: 600;
@@ -299,17 +305,15 @@ html, body {
 }
 
 .timer {
-  position: absolute;
-  bottom: 0.5rem;
-  right: 0.75rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  font-size: 0.95rem;
-  padding: 0.25rem 0.5rem;
-  background: rgba(26, 61, 61, 0.08);
+  font-size: 1rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--cream);
   color: var(--teal-dark);
   border-radius: 6px;
-  pointer-events: none;
+  min-width: 4.5rem;
+  text-align: center;
 }
 
 .timer.warn-yellow { background: var(--warn-yellow); color: var(--teal-dark); }
@@ -323,16 +327,25 @@ html, body {
     grid-template-columns: 1fr;
     height: auto;
     min-height: 100vh;
-    padding: 0.75rem;
-    gap: 0.75rem;
+    min-height: 100dvh;
+    padding: 0.5rem;
+    gap: 0.5rem;
   }
   .briefing {
-    padding: 0.5rem 1rem;
+    padding: 0.25rem 0.75rem;
     max-height: none;
     overflow: visible;
   }
   .briefing-summary {
     display: block;
+    padding: 0.5rem 0;
+  }
+  .briefing-summary::after {
+    content: ' ▸';
+    font-size: 0.85em;
+  }
+  .briefing-accordion[open] .briefing-summary::after {
+    content: ' ▾';
   }
   .briefing-accordion:not([open]) .briefing-body {
     display: none;
@@ -341,6 +354,13 @@ html, body {
     display: none;
   }
   .chat-panel {
-    min-height: 75vh;
+    min-height: 80vh;
+    min-height: 80dvh;
   }
+  .chat-title { font-size: 0.95rem; }
+  .chat-subtitle { font-size: 0.7rem; }
+  .timer { font-size: 0.9rem; padding: 0.25rem 0.5rem; min-width: 3.75rem; }
+  .reset-link { font-size: 0.7rem; }
+  .bot-icon { width: 30px; height: 30px; font-size: 1rem; }
+  .chat-header-right { gap: 0.5rem; }
 }
